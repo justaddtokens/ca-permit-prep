@@ -25,8 +25,7 @@
     {
       "binding": "DB",
       "database_name": "ca-permit-prep-auth",
-      // Replace with the real UUID returned by `npx wrangler d1 create ca-permit-prep-auth` before remote deploy.
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "c7500bf4-a36c-42fe-9758-0e437aeca4d8",
       "migrations_dir": "migrations"
     }
   ]
