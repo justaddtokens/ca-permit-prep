@@ -1759,38 +1759,38 @@ html {
 /* 30-Hour Driver's Ed Disclosure Banner */
 .disclosure-banner {
   display: flex;
-  align-items: flex-start;
-  gap: 14px;
-  padding: 16px 20px;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 22px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #fffbeb 0%, #fef9e7 100%);
-  border: 1px solid #fcd34d;
-  border-left: 5px solid var(--amber);
-  color: #78350f;
-  font-size: 14px;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border: 2px solid #f59e0b;
+  color: #451a03;
+  font-size: 15px;
   line-height: 1.55;
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 8px 22px rgba(217, 119, 6, 0.14);
 }
 
 .disclosure-banner.compact {
-  padding: 13px 18px;
-  font-size: 13.5px;
+  padding: 16px 20px;
+  font-size: 14.5px;
 }
 
 .disclosure-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: rgba(217, 119, 6, 0.14);
-  color: #b45309;
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: #d97706;
+  color: #ffffff;
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  margin-top: 1px;
+  box-shadow: 0 3px 10px rgba(180, 83, 9, 0.28);
 }
 
 .disclosure-body strong {
-  color: #451a03;
+  color: #290f02;
+  font-weight: 800;
 }
 
 /* Landing Sections */
