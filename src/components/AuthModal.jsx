@@ -1,5 +1,16 @@
 import React, { useState } from 'react';
-import { LogIn, UserPlus, UserCheck, ShieldCheck, X } from 'lucide-react';
+import {
+  LogIn,
+  UserPlus,
+  UserCheck,
+  ShieldCheck,
+  X,
+  Repeat,
+  CheckCircle2,
+  TrendingUp,
+  Sparkles,
+} from 'lucide-react';
+import heroPuppyImg from '../assets/hero-puppy.jpg';
 import { loginUser, registerUser } from '../engine/authClient.js';
 
 export default function AuthModal({
@@ -39,11 +50,11 @@ export default function AuthModal({
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div className="brand-shield">CA</div>
           <div>
-            <h1 className="card-title" style={{ fontSize: 20 }}>
-              California Permit Prep
-            </h1>
+            <h2 className="card-title" style={{ fontSize: 19 }}>
+              {isOverlay ? 'Sign In to California Permit Prep' : 'Start Practicing Now'}
+            </h2>
             <p className="card-subtitle">
-              2025 CA Driver’s Knowledge Test · 200 Handbook Questions
+              Save separate progress per driver, or jump right in as a guest.
             </p>
           </div>
         </div>
@@ -172,15 +183,15 @@ export default function AuthModal({
       {!isOverlay && onContinueAsGuest && (
         <>
           <div className="auth-divider">
-            <span>or</span>
+            <span>or jump straight in</span>
           </div>
           <button
             type="button"
-            className="btn btn-secondary"
+            className="btn btn-secondary btn-lg"
             style={{ width: '100%' }}
             onClick={onContinueAsGuest}
           >
-            <UserCheck size={16} /> Continue as Guest
+            <UserCheck size={17} /> Continue as Guest
           </button>
         </>
       )}
@@ -202,5 +213,51 @@ export default function AuthModal({
     );
   }
 
-  return <div className="auth-page">{card}</div>;
+  return (
+    <div className="auth-page">
+      <div className="auth-landing">
+        <section className="auth-hero-panel">
+          <div className="auth-hero-photo-wrap">
+            <img
+              src={heroPuppyImg}
+              alt="Cute golden retriever puppy hanging out a car window along the California coast"
+              className="auth-hero-photo"
+            />
+            <div className="auth-hero-badge">
+              <Sparkles size={13} />
+              <span>2025 CA Driver’s Handbook · 200 Real Rules</span>
+            </div>
+          </div>
+
+          <div className="auth-hero-copy">
+            <h1 className="auth-hero-title">
+              Pass your California permit test faster.
+            </h1>
+            <p className="auth-hero-subtitle">
+              <strong>Why test yourself on questions you already know?</strong> We track every
+              answer so your missed questions come back more often while the ones you already get
+              right stay out of your way.
+            </p>
+
+            <div className="auth-benefits">
+              <div className="auth-benefit-row">
+                <span className="how-step-icon wrong small"><Repeat size={15} /></span>
+                <span><strong>Missed questions repeat more</strong> until you prove you know them.</span>
+              </div>
+              <div className="auth-benefit-row">
+                <span className="how-step-icon right small"><CheckCircle2 size={15} /></span>
+                <span><strong>Right answers step aside</strong> so you never waste study time.</span>
+              </div>
+              <div className="auth-benefit-row">
+                <span className="how-step-icon track small"><TrendingUp size={15} /></span>
+                <span><strong>Graded history &amp; readiness</strong> built for CA’s 38/46 (83%) pass bar.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div className="auth-form-col">{card}</div>
+      </div>
+    </div>
+  );
 }

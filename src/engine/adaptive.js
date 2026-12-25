@@ -16,12 +16,18 @@ export function getMaxAllowedMisses(totalQuestions) {
   return Math.max(0, totalQuestions - getRequiredCorrect(totalQuestions));
 }
 
+export function isQuestionKnown(stat) {
+  if (!stat || stat.attempts === 0) return false;
+  if (stat.flagged) return false;
+  if (stat.wrong === 0 && stat.correct > 0) return true;
+  return stat.wrong > 0 && stat.streak >= 2;
+}
+
 export function getQuestionStatus(stat) {
   if (!stat || stat.attempts === 0) return 'unseen';
   if (stat.flagged) return 'struggling';
   if (stat.wrong > 0 && stat.streak < 2) return 'struggling';
-  if (stat.wrong > 0 && stat.streak === 2) return 'learning';
-  if (stat.streak >= 2) return 'mastered';
+  if (isQuestionKnown(stat)) return 'mastered';
   return 'learning';
 }
 
@@ -93,7 +99,38 @@ export function shuffleArray(items, rng = Math.random) {
 }
 
 /**
- * Weighted random sampling without replacement.
+ * Helper for weighted random sampling without replacement from a candidate list.
+ */
+function weightedSample(items, takeCount, questionStats, now, rng) {
+  const candidates = items.map((q) => ({
+    question: q,
+    weight: computeQuestionWeight(questionStats[q.id], now),
+  }));
+
+  const pickedList = [];
+  const limit = Math.min(takeCount, candidates.length);
+  for (let i = 0; i < limit; i += 1) {
+    const totalWeight = candidates.reduce((sum, c) => sum + c.weight, 0);
+    let threshold = rng() * totalWeight;
+    let pickIndex = candidates.length - 1;
+    for (let j = 0; j < candidates.length; j += 1) {
+      threshold -= candidates[j].weight;
+      if (threshold <= 0) {
+        pickIndex = j;
+        break;
+      }
+    }
+    const [picked] = candidates.splice(pickIndex, 1);
+    pickedList.push(picked.question);
+  }
+  return pickedList;
+}
+
+/**
+ * Adaptive question selection without replacement.
+ * - Tier 1 (Active Pool): missed, flagged, and unseen questions — missed/flagged are weighted heavily.
+ * - Tier 2 (Known Pool): questions you already answered correctly are skipped while Active Pool
+ *   questions remain, and only used to top up when your requested test length exceeds the Active Pool.
  */
 export function selectAdaptiveQuestions({
   questions,
@@ -120,28 +157,31 @@ export function selectAdaptiveQuestions({
   }
 
   const targetCount = Math.min(Math.max(1, count), pool.length);
-  const candidates = pool.map((q) => ({
-    question: q,
-    weight: computeQuestionWeight(questionStats[q.id], now),
-  }));
 
-  const selected = [];
-  for (let i = 0; i < targetCount; i += 1) {
-    const totalWeight = candidates.reduce((sum, c) => sum + c.weight, 0);
-    let threshold = rng() * totalWeight;
-    let pickIndex = candidates.length - 1;
-    for (let j = 0; j < candidates.length; j += 1) {
-      threshold -= candidates[j].weight;
-      if (threshold <= 0) {
-        pickIndex = j;
-        break;
-      }
-    }
-    const [picked] = candidates.splice(pickIndex, 1);
-    selected.push(prepareQuestionInstance(picked.question, rng));
+  if (weakOnly) {
+    return weightedSample(pool, targetCount, questionStats, now, rng).map((q) =>
+      prepareQuestionInstance(q, rng)
+    );
   }
 
-  return selected;
+  const activePool = [];
+  const knownPool = [];
+  for (const q of pool) {
+    if (isQuestionKnown(questionStats[q.id])) {
+      knownPool.push(q);
+    } else {
+      activePool.push(q);
+    }
+  }
+
+  const pickedActive = weightedSample(activePool, targetCount, questionStats, now, rng);
+  const remainingNeeded = targetCount - pickedActive.length;
+  const pickedKnown = remainingNeeded > 0
+    ? weightedSample(knownPool, remainingNeeded, questionStats, now, rng)
+    : [];
+
+  const combined = shuffleArray([...pickedActive, ...pickedKnown], rng);
+  return combined.map((q) => prepareQuestionInstance(q, rng));
 }
 
 /**

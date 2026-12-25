@@ -135,6 +135,22 @@ describe('Adaptive question weighting & selection', () => {
     expect(avgMissedHits).toBeGreaterThan(avgMasteredHits * 10);
   });
 
+  it('skips questions you already answered right whenever unseen or missed questions can fill the test', () => {
+    const now = Date.now();
+    const stats = {};
+    // Mark first 100 questions as answered right cleanly (known), leave remaining 100 unseen
+    QUESTIONS.slice(0, 100).forEach((q) => {
+      stats[q.id] = { attempts: 1, correct: 1, wrong: 0, streak: 1, lastSeen: now - 60000, lastWrong: null, flagged: false };
+    });
+
+    const batch = selectAdaptiveQuestions({ questions: QUESTIONS, questionStats: stats, count: 25, now });
+    expect(batch).toHaveLength(25);
+    const knownIds = new Set(QUESTIONS.slice(0, 100).map((q) => q.id));
+    for (const item of batch) {
+      expect(knownIds.has(item.id)).toBe(false);
+    }
+  });
+
   it('tracks streaks, resets on wrong answer, and toggles manual hard flag', () => {
     let stat = updateQuestionStat(undefined, { isCorrect: true, now: 1000 });
     expect(stat.streak).toBe(1);
