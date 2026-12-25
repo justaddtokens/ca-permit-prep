@@ -130,7 +130,7 @@ export default function LandingPage({
               style={{ borderRadius: 999, padding: '8px 16px' }}
               onClick={onContinueAsGuest}
             >
-              Start Free
+              Start Practicing
               <ArrowRight size={15} />
             </button>
           </div>
@@ -150,24 +150,24 @@ export default function LandingPage({
             <div className="cinematic-hero-glow" />
           </div>
 
-          <div className="cinematic-hero-grid">
+          <div className="cinematic-hero-grid single-col">
             <div className="cinematic-hero-copy">
               <div className="cinematic-eyebrow">
                 <Sparkles size={14} />
-                <span>2025 California Driver’s Handbook · Adaptive Permit Prep</span>
+                <span>100% Free Forever · No Prices, No Paywalls, No Catch</span>
               </div>
 
               <h1 className="cinematic-title">
-                Ace your CA permit test.
+                California Permit Practice,
                 <span className="cinematic-title-accent">
-                  Skip what you already know.
+                  without the busywork.
                 </span>
               </h1>
 
               <p className="cinematic-lead">
-                <strong>Why test yourself on questions you already know?</strong> Our adaptive
-                engine tracks every single answer — questions you miss come back more often until
-                they click, while questions you get right step out of the way so you pass faster.
+                <strong>This site is completely free — nothing to buy, ever.</strong> Why test
+                yourself on questions you already know? Every answer is tracked so missed questions
+                come back more often until they stick, while questions you get right step aside.
               </p>
 
               <div className="cinematic-cta-row">
@@ -177,46 +177,24 @@ export default function LandingPage({
                   onClick={onStartQuickPractice}
                 >
                   <Play size={18} fill="currentColor" />
-                  Start Free 20Q Practice
+                  Practice 20 Questions Now
                 </button>
                 <button
                   type="button"
                   className="btn btn-hero-glass btn-lg"
                   onClick={onContinueAsGuest}
                 >
-                  Open Full Dashboard
+                  Open Study Dashboard
                   <ArrowRight size={16} />
                 </button>
               </div>
 
               <div className="cinematic-meta-row">
-                <span><strong>200</strong> verified 2025 rules</span>
+                <span><strong>Always $0</strong> · no pricing or upgrades</span>
+                <span className="dot-sep" />
+                <span><strong>200</strong> verified 2025 handbook rules</span>
                 <span className="dot-sep" />
                 <span><strong>38 / 46</strong> real CA teen standard</span>
-                <span className="dot-sep" />
-                <span><strong>100% free</strong> · no signup required</span>
-              </div>
-            </div>
-
-            {/* Floating Live Product HUD Overlay on Bottom-Right */}
-            <div className="hero-hud-stack" aria-hidden="true">
-              <div className="hero-hud-card">
-                <div className="hero-hud-row">
-                  <span className="hero-hud-dot green" />
-                  <span className="hero-hud-label">Known &amp; Retired</span>
-                  <span className="hero-hud-val mono">142 rules</span>
-                </div>
-                <div className="hero-hud-bar">
-                  <div className="hero-hud-bar-fill" style={{ width: '71%' }} />
-                </div>
-                <div className="hero-hud-foot">
-                  <span className="hero-hud-chip amber">
-                    <Flame size={12} /> 6 tricky queued
-                  </span>
-                  <span className="hero-hud-chip green">
-                    <CheckCircle2 size={12} /> 91% avg score
-                  </span>
-                </div>
               </div>
             </div>
           </div>
@@ -230,10 +208,11 @@ export default function LandingPage({
           <div className="disclosure-body">
             <strong>Heads up — this is NOT the required 30-hour Driver’s Ed course.</strong>{' '}
             California requires teens under 18 to finish a DMV-approved 30-hour Driver Education
-            course to get their completion certificate.{' '}
+            course to earn their completion certificate.{' '}
             <span>
-              California Permit Prep is pure, smarter written-test prep built to help you crush the
-              actual 46-question DMV knowledge test without wasting hours on rules you already know.
+              This website is 100% free written-test prep—no fees, no subscriptions, nothing for
+              sale—built purely to help you study smarter and pass the official 46-question DMV
+              knowledge test.
             </span>
           </div>
         </section>
@@ -241,21 +220,20 @@ export default function LandingPage({
         {/* WHY ADAPTIVE WORKS — VISUAL COMPARISON */}
         <section id="why-adaptive" className="landing-section">
           <div className="section-center-head">
-            <span className="section-eyebrow">Built for how memory actually works</span>
+            <span className="section-eyebrow">How It Helps You Study Better</span>
             <h2 className="section-heading">
               Why test yourself on questions you already know?
             </h2>
             <p className="section-sub">
-              Most free DMV websites hand you random questions every time — wasting half your study
-              session on stop signs you already mastered while the tricky rules sneak past you on
-              test day.
+              Most online DMV quizzes hand you random questions every time — repeating easy stop
+              sign questions you already know while tricky rules slip through the cracks.
             </p>
           </div>
 
           <div className="compare-grid">
             <div className="compare-card old-way">
-              <div className="compare-badge muted">Generic Practice Sites</div>
-              <h3>Random repetition that wastes time</h3>
+              <div className="compare-badge muted">Typical Practice Quizzes</div>
+              <h3>Random repetition that wastes study time</h3>
               <ul className="compare-list">
                 <li>
                   <XCircle size={17} className="icon-muted" />
@@ -486,18 +464,19 @@ export default function LandingPage({
           </div>
         </section>
 
-        {/* BOTTOM CTA / ACCOUNT CONVERSION BAND */}
+        {/* BOTTOM OPEN-ACCESS BAND */}
         <section className="landing-cta-band">
           <div className="landing-cta-content">
             <span className="cinematic-eyebrow" style={{ marginBottom: 12 }}>
               <ShieldCheck size={14} />
-              <span>Ready to pass on your first DMV visit?</span>
+              <span>Completely Free · No Pricing, No Ads, No Upsells</span>
             </span>
-            <h2>Start studying smarter in under 10 seconds.</h2>
+            <h2>Everything unlocked from question one.</h2>
             <p>
-              Jump straight in as a guest with zero friction, or create a free account to keep
-              separate study profiles on this device. All test stats stay 100% private in your
-              browser.
+              All 200 handbook-verified questions, visual road signs, adaptive weak-spot drills,
+              and full 46-question DMV simulations are completely free with no paywalls or hidden
+              fees. Practice immediately as a guest, or optionally create a local profile to keep
+              separate scores on this device.
             </p>
             <div className="cinematic-cta-row" style={{ justifyContent: 'center' }}>
               <button
@@ -506,7 +485,7 @@ export default function LandingPage({
                 onClick={onContinueAsGuest}
               >
                 <Play size={18} fill="currentColor" />
-                Start Practicing Free (Guest)
+                Start Practicing Now
               </button>
               <button
                 type="button"
@@ -514,7 +493,7 @@ export default function LandingPage({
                 onClick={() => setShowAuthModal(true)}
               >
                 <LogIn size={17} />
-                Sign In / Create Account
+                Optional Account Sign In
               </button>
             </div>
           </div>
@@ -524,8 +503,9 @@ export default function LandingPage({
       <footer className="landing-footer">
         <div className="landing-footer-inner">
           <div>
-            <strong>California Permit Prep</strong> · Independent study &amp; knowledge-test prep
-            tool. <strong>Not a DMV-approved 30-hour Driver’s Education course</strong> and not
+            <strong>California Permit Prep</strong> · A 100% free, community educational practice
+            tool (no fees, no subscriptions).{' '}
+            <strong>Not a DMV-approved 30-hour Driver’s Education course</strong> and not
             affiliated with the California DMV.
           </div>
           <div className="landing-footer-credit">

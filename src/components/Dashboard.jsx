@@ -144,24 +144,24 @@ export default function Dashboard({
           <div className="cinematic-hero-glow" />
         </div>
 
-        <div className="cinematic-hero-grid">
+        <div className="cinematic-hero-grid single-col">
           <div className="cinematic-hero-copy">
             <div className="cinematic-eyebrow">
               <Sparkles size={14} />
-              <span>2025 California Driver’s Handbook · Adaptive Permit Prep</span>
+              <span>100% Free Forever · No Prices, No Paywalls, No Catch</span>
             </div>
 
             <h1 className="cinematic-title">
-              Hit the road sooner.
+              California Permit Practice,
               <span className="cinematic-title-accent">
-                Skip what you already know.
+                without the busywork.
               </span>
             </h1>
 
             <p className="cinematic-lead">
-              <strong>Why test yourself on questions you already know?</strong> Missed rules return
-              more often until they stick, while questions you get right step aside so every minute
-              counts.
+              <strong>Completely free — nothing to buy, ever.</strong> Why test yourself on
+              questions you already know? This tool tracks your answers so missed questions come
+              back more often until they stick, while questions you get right step aside.
             </p>
 
             <div className="cinematic-cta-row">
@@ -195,7 +195,7 @@ export default function Dashboard({
                   }
                 >
                   <Play size={18} fill="currentColor" />
-                  Start 20Q Smart Practice
+                  Practice 20 Questions
                 </button>
               )}
 
@@ -208,32 +208,18 @@ export default function Dashboard({
                 <ArrowDown size={16} />
               </button>
             </div>
-          </div>
 
-          {/* Live Adaptive Status Pill over Right Hero */}
-          <div className="hero-hud-stack">
-            <div className="hero-hud-card">
-              <div className="hero-hud-row">
-                <span className="hero-hud-dot green" />
-                <span className="hero-hud-label">Known &amp; Retired</span>
-                <span className="hero-hud-val mono">
-                  {readiness.masteredCount} / {questions.length}
-                </span>
-              </div>
-              <div className="hero-hud-bar">
-                <div
-                  className="hero-hud-bar-fill"
-                  style={{ width: `${Math.max(4, readiness.masteryPct)}%` }}
-                />
-              </div>
-              <div className="hero-hud-foot">
-                <span className="hero-hud-chip amber">
-                  <Flame size={12} /> {weakCount} tricky queued
-                </span>
-                <span className="hero-hud-chip green">
-                  <CheckCircle2 size={12} /> {testHistory.length > 0 ? `${readiness.recentAvg}% avg` : '38/46 target'}
-                </span>
-              </div>
+            <div className="hero-inline-status">
+              <span className="hero-hud-dot green" />
+              <span>
+                <strong className="mono">{readiness.masteredCount}/{questions.length}</strong> known &amp; retired
+              </span>
+              <span className="dot-sep" />
+              <span>
+                <strong className="mono">{weakCount}</strong> tricky queued
+              </span>
+              <span className="dot-sep" />
+              <span>Always $0 · All 200 2025 handbook questions unlocked</span>
             </div>
           </div>
         </div>
@@ -245,10 +231,10 @@ export default function Dashboard({
           <Info size={18} />
         </div>
         <div className="disclosure-body">
-          <strong>Note: This is NOT the required 30-hour California Driver’s Ed course.</strong>{' '}
+          <strong>Heads up: This is NOT the required 30-hour California Driver’s Ed course.</strong>{' '}
           <span>
-            This app is dedicated, smarter written-test prep to help you pass the official DMV
-            knowledge exam faster.
+            This is a completely free practice site—no fees or upgrades—built purely to help you
+            study smarter and pass the written DMV knowledge test.
           </span>
         </div>
       </div>
@@ -257,7 +243,7 @@ export default function Dashboard({
       <section className="card how-it-works-card" aria-labelledby="why-smart-title">
         <div className="how-it-works-head">
           <div>
-            <span className="how-kicker">Smarter Than Generic Practice Tests</span>
+            <span className="how-kicker">How This Study Tool Helps</span>
             <h2 id="why-smart-title" className="how-title">
               Why test yourself on questions you already know?
             </h2>
