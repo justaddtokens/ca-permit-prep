@@ -17,6 +17,7 @@ import {
 } from './engine/storage.js';
 import { fetchCurrentUser, logoutUser } from './engine/authClient.js';
 import AuthModal from './components/AuthModal.jsx';
+import LandingPage from './components/LandingPage.jsx';
 import Dashboard from './components/Dashboard.jsx';
 import QuizSession from './components/QuizSession.jsx';
 import TestResults from './components/TestResults.jsx';
@@ -129,6 +130,37 @@ export default function App() {
     setCurrentUser(null);
     setAuthStatus('guest');
     setShowAuthOverlay(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleStartQuickPracticeFromLanding = useCallback(() => {
+    const guestKey = getUserStorageKey(null);
+    const loaded = loadState(guestKey, { migrateLegacy: true });
+    const selected = selectAdaptiveQuestions({
+      questions: QUESTIONS,
+      questionStats: loaded.questionStats,
+      count: 20,
+      topicId: 'all',
+      weakOnly: false,
+    });
+    writeGuestSessionFlag(true);
+    setCurrentUser(null);
+    setStateBucket({ storageKey: guestKey, state: loaded });
+    setAuthStatus('guest');
+    setShowAuthOverlay(false);
+    if (selected.length > 0) {
+      setLastConfig({ mode: 'practice', count: 20, topicId: 'all', earlyStop: false });
+      setActiveSession({
+        mode: 'practice',
+        topicId: 'all',
+        earlyStop: false,
+        questions: selected,
+      });
+      setView('quiz');
+    } else {
+      setView('home');
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }, []);
 
   const handleLogout = useCallback(async () => {
@@ -277,11 +309,11 @@ export default function App() {
 
   if (authStatus === 'prompt') {
     return (
-      <AuthModal
-        isOverlay={false}
+      <LandingPage
         apiAvailable={authApiAvailable}
         onAuthenticated={handleAuthenticated}
         onContinueAsGuest={handleContinueAsGuest}
+        onStartQuickPractice={handleStartQuickPracticeFromLanding}
       />
     );
   }

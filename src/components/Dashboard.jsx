@@ -13,6 +13,7 @@ import {
   CheckCircle2,
   TrendingUp,
   ArrowDown,
+  Info,
 } from 'lucide-react';
 import heroPuppyImg from '../assets/hero-puppy.jpg';
 import {
@@ -131,88 +132,128 @@ export default function Dashboard({
 
   return (
     <div className="stack-gap">
-      {/* Sunny California Hero Section */}
-      <section className="home-hero">
-        <div className="home-hero-media" aria-hidden="true">
+      {/* Cinematic Golden-Hour California Puppy Hero */}
+      <section className="cinematic-hero dashboard-hero">
+        <div className="cinematic-hero-bg" aria-hidden="true">
           <img
             src={heroPuppyImg}
             alt="Cute golden retriever puppy enjoying a sunny California coastal drive with its head out the car window"
-            className="home-hero-img"
+            className="cinematic-hero-img"
           />
-          <div className="home-hero-scrim" />
+          <div className="cinematic-hero-overlay" />
+          <div className="cinematic-hero-glow" />
         </div>
 
-        <div className="home-hero-content">
-          <div className="hero-eyebrow">
-            <Sparkles size={14} />
-            <span>2025 California Driver’s Handbook · Adaptive Permit Prep</span>
-          </div>
+        <div className="cinematic-hero-grid">
+          <div className="cinematic-hero-copy">
+            <div className="cinematic-eyebrow">
+              <Sparkles size={14} />
+              <span>2025 California Driver’s Handbook · Adaptive Permit Prep</span>
+            </div>
 
-          <h1 className="hero-headline">
-            Hit the road sooner.
-            <span>Stop studying what you already know.</span>
-          </h1>
+            <h1 className="cinematic-title">
+              Hit the road sooner.
+              <span className="cinematic-title-accent">
+                Skip what you already know.
+              </span>
+            </h1>
 
-          <p className="hero-lead">
-            <strong>Why test yourself on questions you already know?</strong> This app remembers every
-            answer — questions you get wrong come back more often until they stick, while questions
-            you already get right stay out of your way so every minute moves you closer to passing.
-          </p>
+            <p className="cinematic-lead">
+              <strong>Why test yourself on questions you already know?</strong> Missed rules return
+              more often until they stick, while questions you get right step aside so every minute
+              counts.
+            </p>
 
-          <div className="hero-actions">
-            {weakCount > 0 ? (
+            <div className="cinematic-cta-row">
+              {weakCount > 0 ? (
+                <button
+                  type="button"
+                  className="btn btn-hero-primary btn-lg"
+                  onClick={() =>
+                    onStartTest({
+                      mode: 'weak',
+                      count: Math.min(20, weakCount),
+                      topicId: 'all',
+                      earlyStop: false,
+                    })
+                  }
+                >
+                  <Flame size={18} />
+                  Drill {weakCount} Tricky Question{weakCount === 1 ? '' : 's'}
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  className="btn btn-hero-primary btn-lg"
+                  onClick={() =>
+                    onStartTest({
+                      mode: 'practice',
+                      count: 20,
+                      topicId: 'all',
+                      earlyStop: false,
+                    })
+                  }
+                >
+                  <Play size={18} fill="currentColor" />
+                  Start 20Q Smart Practice
+                </button>
+              )}
+
               <button
                 type="button"
-                className="btn btn-primary btn-lg"
-                onClick={() =>
-                  onStartTest({
-                    mode: 'weak',
-                    count: Math.min(20, weakCount),
-                    topicId: 'all',
-                    earlyStop: false,
-                  })
-                }
+                className="btn btn-hero-glass btn-lg"
+                onClick={scrollToBuilder}
               >
-                <Flame size={18} />
-                Drill {weakCount} Tricky Question{weakCount === 1 ? '' : 's'}
+                Customize Test
+                <ArrowDown size={16} />
               </button>
-            ) : (
-              <button
-                type="button"
-                className="btn btn-primary btn-lg"
-                onClick={() =>
-                  onStartTest({
-                    mode: 'practice',
-                    count: 20,
-                    topicId: 'all',
-                    earlyStop: false,
-                  })
-                }
-              >
-                <Play size={18} />
-                Start 20-Question Smart Practice
-              </button>
-            )}
-
-            <button
-              type="button"
-              className="btn btn-secondary btn-lg hero-secondary-btn"
-              onClick={scrollToBuilder}
-            >
-              Customize Test
-              <ArrowDown size={16} />
-            </button>
+            </div>
           </div>
 
-          <div className="hero-trust-row">
-            <span className="hero-trust-pill">200 Verified 2025 Rules</span>
-            <span className="hero-trust-pill">Real 3-Choice DMV Format</span>
-            <span className="hero-trust-pill">Visual Signs, Curbs &amp; Lanes</span>
+          {/* Live Adaptive Status Pill over Right Hero */}
+          <div className="hero-hud-stack">
+            <div className="hero-hud-card">
+              <div className="hero-hud-row">
+                <span className="hero-hud-dot green" />
+                <span className="hero-hud-label">Known &amp; Retired</span>
+                <span className="hero-hud-val mono">
+                  {readiness.masteredCount} / {questions.length}
+                </span>
+              </div>
+              <div className="hero-hud-bar">
+                <div
+                  className="hero-hud-bar-fill"
+                  style={{ width: `${Math.max(4, readiness.masteryPct)}%` }}
+                />
+              </div>
+              <div className="hero-hud-foot">
+                <span className="hero-hud-chip amber">
+                  <Flame size={12} /> {weakCount} tricky queued
+                </span>
+                <span className="hero-hud-chip green">
+                  <CheckCircle2 size={12} /> {testHistory.length > 0 ? `${readiness.recentAvg}% avg` : '38/46 target'}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Why Smart Studying Works Explainer */}
+      {/* Clear 30-Hour Driver's Ed Disclosure */}
+      <div className="disclosure-banner compact" role="note" aria-label="Test prep disclosure">
+        <div className="disclosure-icon">
+          <Info size={18} />
+        </div>
+        <div className="disclosure-body">
+          <strong>Note: This is NOT the required 30-hour California Driver’s Ed course.</strong>{' '}
+          <span>
+            This app is dedicated, smarter written-test prep to help you pass the official DMV
+            knowledge exam faster.
+          </span>
+        </div>
+      </div>
+
+      {/* Why Smart Studying Works Strip */}
       <section className="card how-it-works-card" aria-labelledby="why-smart-title">
         <div className="how-it-works-head">
           <div>
@@ -222,8 +263,8 @@ export default function Dashboard({
             </h2>
           </div>
           <p className="how-intro">
-            Standard DMV quizzes shuffle the same easy questions over and over. We focus 100% of
-            your energy on the exact rules you haven’t mastered yet.
+            Standard DMV quizzes repeat easy rules endlessly. We focus 100% of your session on what
+            you haven’t mastered yet.
           </p>
         </div>
 
@@ -236,7 +277,7 @@ export default function Dashboard({
               <h3 className="how-step-title">Wrong answers come back more often</h3>
               <p className="how-step-desc">
                 Miss a question — or flag a lucky guess as Hard — and our adaptive queue brings it
-                back at much higher priority until you nail it back-to-back.
+                back at higher priority until you nail it back-to-back.
               </p>
             </div>
           </div>
@@ -248,8 +289,8 @@ export default function Dashboard({
             <div>
               <h3 className="how-step-title">Questions you get right step aside</h3>
               <p className="how-step-desc">
-                Once you answer a question correctly, it’s automatically retired from your regular
-                practice pool so you don’t waste time re-answering rules you already know.
+                Once you answer a question correctly, it’s retired from regular practice so you
+                never waste time re-testing rules you already know.
               </p>
             </div>
           </div>
@@ -261,8 +302,8 @@ export default function Dashboard({
             <div>
               <h3 className="how-step-title">Watch your score clear 38/46 (83%)</h3>
               <p className="how-step-desc">
-                Every test is graded against California’s real Under-18 permit standard and logged
-                in your history, with topic mastery meters showing when you’re truly DMV-ready.
+                Every test is graded against California’s Under-18 permit standard and logged in
+                your history with topic-by-topic mastery meters.
               </p>
             </div>
           </div>
