@@ -104,8 +104,8 @@ export default function LandingPage({
           <a href="#top" className="brand" style={{ textDecoration: 'none' }}>
             <div className="brand-shield">CA</div>
             <div>
-              <div className="brand-title">California Permit Prep</div>
-              <div className="brand-sub">2025 Handbook · Smart Adaptive Study</div>
+              <div className="brand-title">California DMV Permit Prep</div>
+              <div className="brand-sub">2025 Handbook · 100% Free Adaptive Study</div>
             </div>
           </a>
 
@@ -126,7 +126,7 @@ export default function LandingPage({
             </button>
             <button
               type="button"
-              className="btn btn-primary"
+              className="btn btn-hero-primary"
               style={{ borderRadius: 999, padding: '8px 16px' }}
               onClick={onContinueAsGuest}
             >

@@ -331,7 +331,7 @@ export default function App() {
           >
             <div className="brand-shield">CA</div>
             <div>
-              <div className="brand-title">California Permit Prep</div>
+              <div className="brand-title">California DMV Permit Prep</div>
               <div className="brand-sub">2025 Driver’s Handbook · Under-18 Class C</div>
             </div>
           </button>
