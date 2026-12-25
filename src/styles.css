@@ -2291,7 +2291,61 @@ html {
   line-height: 1.45;
 }
 
+/* Learning Science 4-Pillar Strip */
+.science-pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border-strong);
+}
+
+.science-pillars.landing-pillars {
+  margin-top: 0;
+  margin-bottom: 22px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.science-pillar {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.landing-pillars .science-pillar {
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.science-pill-tag {
+  display: inline-flex;
+  align-self: flex-start;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.science-pillar p {
+  margin: 0;
+  font-size: 12.8px;
+  color: var(--ink-secondary);
+  line-height: 1.45;
+}
+
 @media (max-width: 960px) {
+  .science-pillars {
+    grid-template-columns: repeat(2, 1fr);
+  }
   .landing-links {
     display: none;
   }
@@ -2350,5 +2404,8 @@ html {
   }
   .kiosk-mini-stats {
     grid-template-columns: repeat(3, 1fr);
+  }
+  .science-pillars {
+    grid-template-columns: 1fr;
   }
 }

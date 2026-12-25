@@ -165,9 +165,10 @@ export default function LandingPage({
               </h1>
 
               <p className="cinematic-lead">
-                <strong>This site is completely free — nothing to buy, ever.</strong> Why test
-                yourself on questions you already know? Every answer is tracked so missed questions
-                come back more often until they stick, while questions you get right step aside.
+                <strong>This site is completely free — nothing to buy, ever.</strong> Powered by{' '}
+                <strong>Adaptive Spaced Repetition</strong>: why test yourself on questions you
+                already know? Missed questions return more often until they stick, while questions
+                you get right step aside.
               </p>
 
               <div className="cinematic-cta-row">
@@ -220,14 +221,34 @@ export default function LandingPage({
         {/* WHY ADAPTIVE WORKS — VISUAL COMPARISON */}
         <section id="why-adaptive" className="landing-section">
           <div className="section-center-head">
-            <span className="section-eyebrow">How It Helps You Study Better</span>
+            <span className="section-eyebrow">Adaptive Spaced Repetition &amp; Mastery Learning</span>
             <h2 className="section-heading">
               Why test yourself on questions you already know?
             </h2>
             <p className="section-sub">
               Most online DMV quizzes hand you random questions every time — repeating easy stop
-              sign questions you already know while tricky rules slip through the cracks.
+              sign questions you already know while tricky rules slip through the cracks. This app
+              uses proven cognitive science to focus every minute on what actually matters.
             </p>
+          </div>
+
+          <div className="science-pillars landing-pillars" aria-label="Learning science methods">
+            <div className="science-pillar">
+              <span className="science-pill-tag">Adaptive Learning</span>
+              <p>Tracks every answer in real time and tailors each test to your exact weak spots.</p>
+            </div>
+            <div className="science-pillar">
+              <span className="science-pill-tag">Spaced Repetition</span>
+              <p>Surfaces questions you miss more often until they move into long-term memory.</p>
+            </div>
+            <div className="science-pillar">
+              <span className="science-pill-tag">Mastery Learning</span>
+              <p>Retires rules once you prove you know them—zero time wasted on busywork.</p>
+            </div>
+            <div className="science-pillar">
+              <span className="science-pill-tag">Active Recall</span>
+              <p>Retrieving answers from memory locks in road rules far faster than rereading.</p>
+            </div>
           </div>
 
           <div className="compare-grid">

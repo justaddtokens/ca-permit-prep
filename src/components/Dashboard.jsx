@@ -243,14 +243,14 @@ export default function Dashboard({
       <section className="card how-it-works-card" aria-labelledby="why-smart-title">
         <div className="how-it-works-head">
           <div>
-            <span className="how-kicker">How This Study Tool Helps</span>
+            <span className="how-kicker">Powered by Adaptive Spaced Repetition</span>
             <h2 id="why-smart-title" className="how-title">
               Why test yourself on questions you already know?
             </h2>
           </div>
           <p className="how-intro">
-            Standard DMV quizzes repeat easy rules endlessly. We focus 100% of your session on what
-            you haven’t mastered yet.
+            Built around four proven principles of cognitive science—so every study session adapts
+            to your memory in real time.
           </p>
         </div>
 
@@ -292,6 +292,25 @@ export default function Dashboard({
                 your history with topic-by-topic mastery meters.
               </p>
             </div>
+          </div>
+        </div>
+
+        <div className="science-pillars" aria-label="Learning science methods used in this app">
+          <div className="science-pillar">
+            <span className="science-pill-tag">Adaptive Learning</span>
+            <p>Each test adjusts automatically to your live strengths and blind spots.</p>
+          </div>
+          <div className="science-pillar">
+            <span className="science-pill-tag">Spaced Repetition</span>
+            <p>Hard questions resurface at higher frequency until they stick in long-term memory.</p>
+          </div>
+          <div className="science-pillar">
+            <span className="science-pill-tag">Mastery Learning</span>
+            <p>Rules you already know retire out of rotation so 100% of your effort hits real gaps.</p>
+          </div>
+          <div className="science-pillar">
+            <span className="science-pill-tag">Active Recall</span>
+            <p>Pulling answers from memory locks in road rules far better than rereading the handbook.</p>
           </div>
         </div>
       </section>
